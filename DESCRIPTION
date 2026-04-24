@@ -1,6 +1,6 @@
 Package: tidyfun
 Title: Tidy Functional Data Wrangling and Visualization
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: c(
     person("Fabian", "Scheipl", , "fabian.scheipl@googlemail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8172-3603")),
@@ -31,7 +31,7 @@ Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.3
 NeedsCompilation: no
-Packaged: 2026-04-07 15:34:54 UTC; fabians
+Packaged: 2026-04-24 10:40:31 UTC; fabians
 Author: Fabian Scheipl [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0001-8172-3603>),
   Jeff Goldsmith [aut],
@@ -39,4 +39,4 @@ Author: Fabian Scheipl [aut, cre, cph] (ORCID:
   Maximilian Mücke [ctb] (ORCID: <https://orcid.org/0009-0000-9432-9795>)
 Maintainer: Fabian Scheipl <fabian.scheipl@googlemail.com>
 Repository: CRAN
-Date/Publication: 2026-04-13 14:20:02 UTC
+Date/Publication: 2026-04-24 15:00:02 UTC

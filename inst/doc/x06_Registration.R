@@ -2,7 +2,9 @@
 knitr::opts_chunk$set(
   cache = TRUE,
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  dpi = 72,
+  fig.retina = 1
 )
 library(tf)
 oldpar <- par(no.readonly = TRUE)
@@ -18,7 +20,7 @@ have_cc <- TRUE
 # # One-shot registration (returns tf_registration object):
 # reg <- tf_register(x, method = "...")
 # tf_aligned(reg)   # registered/aligned curves
-# tf_inv_warps(reg)     # estimated inverse warping functions (observed → aligned time)
+# tf_inv_warps(reg)     # estimated inverse warping functions (observed -> aligned time)
 # tf_template(reg)  # template used
 # summary(reg)      # alignment diagnostics
 # plot(reg)          # 3-panel diagnostic plot
@@ -34,7 +36,7 @@ s <- seq(0, 1, length.out = 201)
 # Template: 
 template_synth <- tfd(exp(-((s - 0.45)^2) / (2 * 0.08^2)) + cos(2*pi*s) + s, arg = s)
 
-# Warp 1: affine shift + scale (not domain-preserving — extends beyond [0,1])
+# Warp 1: affine shift + scale (not domain-preserving -- extends beyond [0,1])
 h_shift <- tfd(0.8 * s + 0.1, arg = s)
 
 # Warp 2: smooth diffeomorphism (domain-preserving)
@@ -140,7 +142,7 @@ s <- seq(-4, 6, length.out = 201)
 mus <- c(-2, -1, 0, 1, 2)
 bumps <- tfd(t(sapply(mus, \(mu) dnorm(s, mu, sd = 0.5))), arg = s)
 
-# Pointwise mean is smeared — not a good template:
+# Pointwise mean is smeared -- not a good template:
 bumps_mean <- mean(bumps)
 # MBD median picks the most central observed curve:
 bumps_median <- median(bumps, depth = "MBD")
@@ -337,7 +339,7 @@ plot(tf_aligned(reg_cc_pen), main = expression("CC Registered (" * lambda * " = 
 ## ----growth-prep, class.source = "fold-show"----------------------------------
 growth <- tf::growth |> dplyr::filter(gender == "female")
 
-# Raw velocity via finite differences — noisy, only 30 midpoints from 31 measurements:
+# Raw velocity via finite differences -- noisy, only 30 midpoints from 31 measurements:
 growth$raw_vel <- tf_derive(growth$height)
 
 # Smooth velocity via spline representation on a much denser grid, then derive analytically:

@@ -4,6 +4,8 @@ knitr::opts_chunk$set(
   comment = "##",
   fig.width = 6,
   fig.height = 4,
+  dpi = 72,
+  fig.retina = 1,
   out.width = "90%"
 )
 
