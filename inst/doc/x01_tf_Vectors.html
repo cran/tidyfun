@@ -12,7 +12,7 @@
 
 <meta name="author" content="Jeff Goldsmith, Fabian Scheipl" />
 
-<meta name="date" content="2026-04-24" />
+<meta name="date" content="2026-07-16" />
 
 <title>tf Vectors and Operations</title>
 
@@ -340,7 +340,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">tf Vectors and Operations</h1>
 <h4 class="author">Jeff Goldsmith, Fabian Scheipl</h4>
-<h4 class="date">2026-04-24</h4>
+<h4 class="date">2026-07-16</h4>
 
 
 
@@ -348,6 +348,15 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <code>tfd</code> and <code>tfb</code> subclasses, and focuses on vectors
 of this class. It also illustrates operations for <code>tf</code>
 vectors.</p>
+<p>The functions in a <code>tf</code> vector are <em>scalar-valued</em>,
+i.e., <span class="math inline">\(f: \mathbb{R} \to \mathbb{R}\)</span>.
+For <strong>vector-valued</strong> functional data <span class="math inline">\(f: \mathbb{R} \to \mathbb{R}^d\)</span> – coupled
+signals sharing a common argument, like the (hip, knee) joint angles
+over a gait cycle or the (longitude, latitude) track of a hurricane –
+<code>tf</code> provides the analogous <code>tfd_mv</code> and
+<code>tfb_mv</code> classes, which bundle <span class="math inline">\(d\)</span> such <code>tf</code> vectors. These are
+introduced in the <a href="https://tidyfun.github.io/tidyfun/articles/x07_Vector-valued_Functions.html">vector-valued
+functions vignette</a>.</p>
 <div id="tf-class-definition" class="section level1">
 <h1><code>tf</code>-Class: Definition</h1>
 <div id="tf-class" class="section level2">

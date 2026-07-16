@@ -88,6 +88,34 @@ dti_df |>
   geom_ribbon(aes(tf_ymin = lower_cca, tf_ymax = upper_cca, fill = sex), alpha = 0.3) +
   facet_grid(sex ~ case)
 
+## ----mv-setup-----------------------------------------------------------------
+data(gait, package = "tf")
+gait_mv <- tfd_mv(list(hip = gait$hip_angle, knee = gait$knee_angle))
+gait_df <- tibble(id = factor(seq_along(gait_mv)), mv = gait_mv)
+
+## ----mv-facet-----------------------------------------------------------------
+gait_df |>
+  tf_ggplot(aes(tf = mv), type = "facet") +
+  geom_line(alpha = 0.3) +
+  facet_wrap(~ .component, scales = "free_y")
+
+## ----mv-trajectory------------------------------------------------------------
+gait_df |>
+  tf_ggplot(aes(tf = mv)) +
+  geom_path(alpha = 0.3) +
+  labs(x = "hip angle", y = "knee angle")
+
+## ----mv-txty------------------------------------------------------------------
+tibble(hip = gait$hip_angle, knee = gait$knee_angle) |>
+  tf_ggplot(aes(tf_x = hip, tf_y = knee)) +
+  geom_path(alpha = 0.3)
+
+## ----mv-autoplot--------------------------------------------------------------
+autoplot(gait_mv)
+
+## ----mv-unnest----------------------------------------------------------------
+tf_unnest(gait_mv) |> head()
+
 ## -----------------------------------------------------------------------------
 dti_df |> 
   tf_ggplot(aes(tf = cca, fill = case)) +
