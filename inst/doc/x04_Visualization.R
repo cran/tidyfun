@@ -9,6 +9,12 @@ knitr::opts_chunk$set(
   out.width = "90%"
 )
 
+# shrink embedded PNGs (256-colour quantization) when pngquant is available
+if (nzchar(Sys.which("pngquant"))) {
+  knitr::knit_hooks$set(pngquant = knitr::hook_pngquant)
+  knitr::opts_chunk$set(pngquant = "--speed=1 --quality=70-95")
+}
+
 library(tidyverse)
 library(viridisLite)
 
@@ -112,6 +118,45 @@ tibble(hip = gait$hip_angle, knee = gait$knee_angle) |>
 
 ## ----mv-autoplot--------------------------------------------------------------
 autoplot(gait_mv)
+
+## ----mv-arg-colour------------------------------------------------------------
+gait_df |>
+  tf_ggplot(aes(tf = mv, colour = .arg)) +
+  geom_path() +
+  scale_colour_viridis_c("phase") +
+  labs(x = "hip angle", y = "knee angle")
+
+autoplot(gait_mv, colour_by_arg = TRUE)
+
+## ----phaseplane---------------------------------------------------------------
+# derivatives are computed by finite differences, so we use smoothed knee
+# angles on a fine grid
+knee_smooth <- tfb(gait$knee_angle, k = 12, verbose = FALSE) |>
+  tfd(arg = seq(0.025, 0.975, by = 0.005))
+knee_pp <- tf_phaseplane(knee_smooth)
+knee_pp
+
+tibble(id = factor(seq_along(knee_pp)), pp = knee_pp) |>
+  tf_ggplot(aes(tf = pp, colour = .arg)) +
+  geom_path(alpha = 0.5) +
+  geom_hline(yintercept = 0, linetype = 2) +
+  geom_vline(xintercept = 0, linetype = 2) +
+  scale_colour_viridis_c("phase") +
+  labs(x = "knee angle velocity", y = "knee angle acceleration")
+
+## ----phaseplane-labels--------------------------------------------------------
+mean_pp <- tf_phaseplane(mean(knee_smooth))
+marks <- tf_unnest(mean_pp, arg = seq(0.1, 0.9, by = 0.1))
+tibble(pp = mean_pp) |>
+  tf_ggplot(aes(tf = pp)) +
+  geom_path() +
+  geom_hline(yintercept = 0, linetype = 2) +
+  geom_vline(xintercept = 0, linetype = 2) +
+  geom_label(
+    data = marks, aes(x = D1, y = D2, label = arg),
+    inherit.aes = FALSE
+  ) +
+  labs(x = "knee angle velocity", y = "knee angle acceleration")
 
 ## ----mv-unnest----------------------------------------------------------------
 tf_unnest(gait_mv) |> head()

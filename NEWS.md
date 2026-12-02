@@ -1,3 +1,23 @@
+# tidyfun 0.2.1
+
+* Fixed `tf_ggplot()` for S7 >= 1.0.0: aesthetic mappings are now rebuilt with
+  `aes()` instead of re-classing subsets of S7 mapping objects, which ggplot2
+  rejected with "`mapping` must be created by `aes()`".
+* Vignette figures are compressed with `pngquant` (when available at build
+  time), roughly halving the size of the source package.
+* Package logo is now `man/figures/logo.png` (animated PNG) instead of
+  `logo.gif`, so it is picked up by dynamic HTML help and `tools::pkg2HTML()`
+  refmans.
+* Trajectory plots of `tf_mv` objects (and all other `tf_ggplot()` layers) now
+  provide a column `.arg` with the argument value of each evaluation point, so
+  `aes(colour = .arg)` colours curve segments by their position along the
+  domain. `autoplot()`/`autolayer()` for `tf_mv` objects gain a
+  `colour_by_arg` argument for the same purpose.
+* New `tf_phaseplane()` for phase-plane plots (as in `fda::phaseplanePlot()`):
+  turns a univariate `tf` into a two-component `tf_mv` of derivatives
+  (velocity vs. acceleration by default) that can be plotted as a trajectory
+  with `tf_ggplot()` or `autoplot()`.
+
 # tidyfun 0.2.0
 
 * `ggplot2` support for multivariate functional data (`tf_mv` columns, see
